@@ -14,8 +14,9 @@ services:
     plan: free
     rootDir: .
     buildCommand: chmod +x build.sh && ./build.sh
-    preDeployCommand: cd backend && python manage.py migrate && python manage.py seed_demo
-    startCommand: cd backend && gunicorn breathe_api.wsgi:application --bind 0.0.0.0:$PORT
+    # NOTE: Render free tier does not support preDeployCommand.
+    # We run migrate + seed at boot time (idempotent) before gunicorn.
+    startCommand: cd backend && python manage.py migrate && python manage.py seed_demo && gunicorn breathe_api.wsgi:application --bind 0.0.0.0:$PORT
     envVars:
       - key: PYTHON_VERSION
         value: "3.11.8"
