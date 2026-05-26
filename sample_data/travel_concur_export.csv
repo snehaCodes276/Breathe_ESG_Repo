@@ -1,0 +1,6 @@
+Trip ID,Category,From Airport,To Airport,Distance,Distance Unit,Nights
+T-1001,Airfare,JFK,LHR,5500,miles,
+T-1002,Hotel,LHR,, , ,3
+T-1003,Ground Transport,FRA,CDG,,km,
+T-1004,Flight,XXX,JFK,200,km,
+T-1005,Airfare,JFK,LHR,,miles,
